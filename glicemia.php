@@ -97,21 +97,6 @@ $dbObj->cerrar();
     <meta charset="UTF-8">
     <title>Control de Glicemia - Home Care</title>
     <link rel="stylesheet" href="css/estilos.css">
-    <style>
-        .modulo-container { max-width: 900px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .formulario-en-linea { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 30px; background: #f9f9f9; padding: 15px; border-radius: 6px; border: 1px solid #ddd; }
-        .formulario-en-linea .grupo-campo { flex: 1; min-width: 150px; margin-bottom: 0; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        table, th, td { border: 1px solid #ddd; }
-        th, td { padding: 12px; text-align: center; }
-        th { background-color: #007bff; color: white; }
-        .btn-volver { display: inline-block; margin-bottom: 15px; padding: 8px 12px; background: #6c757d; color: white; text-decoration: none; border-radius: 4px; }
-        .diagnostico-alerta { font-weight: bold; }
-        .color-hipo { color: #dc3545; }
-        .color-normal { color: #28a745; }
-        .color-pre { color: #ffc107; }
-        .color-hiper { color: #fd7e14; }
-    </style>
 </head>
 <body style="display: block;">
 
