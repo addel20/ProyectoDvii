@@ -18,7 +18,7 @@ $resultado = $conn->query($sql);
         <?php while($fila = $resultado->fetch_assoc()): ?>
             <tr>
                 <td><?php echo $fila['id_usuario']; ?></td>
-                <td><?php echo $fila['username']; ?></td>
+                <td><?php echo htmlspecialchars($fila['username'], ENT_QUOTES, 'UTF-8'); ?></td>
                 <td><?php echo strtoupper($fila['rol']); ?></td>
             </tr>
         <?php endwhile; ?>

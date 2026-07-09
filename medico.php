@@ -22,7 +22,7 @@ $resultado = $conn->query($sql);
     <tbody>
         <?php while($fila = $resultado->fetch_assoc()): ?>
             <tr>
-                <td><?php echo $fila['nombre_paciente']; ?></td>
+                <td><?php echo htmlspecialchars($fila['nombre_paciente'], ENT_QUOTES, 'UTF-8'); ?></td>
                 <td><?php echo date('d/m/Y', strtotime($fila['fecha_tratamiento'])); ?></td>
                 <td style="font-weight:bold; color: <?php echo ($fila['total_balance_final'] < 0) ? 'green' : 'red'; ?>">
                     <?php echo $fila['total_balance_final']; ?>
