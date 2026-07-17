@@ -17,7 +17,8 @@ $id_paciente = null;
 // Instanciar la conexión
 $dbObj = new Conexion();
 $conn = $dbObj->getConnection();
-// Obtener el ID del paciente actual
+
+
 $sqlPaciente = "SELECT id_paciente FROM pacientes WHERE id_usuario = ?";
 $stmtP = $conn->prepare($sqlPaciente);
 $stmtP->bind_param("i", $id_usuario);
@@ -136,6 +137,12 @@ $dbObj->cerrar();
                 <button type="submit" name="btn_guardar" class="btn-guardar">Guardar</button>
             </div>
         </form>
+
+        <div style="margin:20px 0;">
+             <a href="analiticaGlicemia.php" class="btn-guardar">
+                📈 Ver Analítica
+            </a>
+        </div>
 
         <h3>Historial de Registros</h3>
         <?php if (count($historial) > 0): ?>

@@ -1,4 +1,5 @@
 <?php
+//manejo de sesiones y contro de acceso
 session_start();
 
 
@@ -34,9 +35,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['btn_guardar_dialisis']
     // Recibir datos 
     $fecha = trim($_POST['fecha']);
     $sistema = trim($_POST['tipo_sistemadp']);
-    $presion_sistolica = !empty($_POST['presion_arterial_sistolica']) ? (int)$_POST['presion_arterial_sistolica'] : null;
-    $presion_diastolica = !empty($_POST['presion_arterial_diastolica']) ? (int)$_POST['presion_arterial_diastolica'] : null;
+    $presion = trim($_POST['presion_arterial']);
     $pulso = !empty($_POST['pulso']) ? (int)$_POST['pulso'] : null;
+
+    $presion_sistolica = null;
+    $presion_diastolica = null;
+    if (!empty($presion)) {
+        if (preg_match('/^\s*(\d{2,3})\s*\/\s*(\d{2,3})\s*$/', $presion, $matches)) {
+            $presion_sistolica = (int)$matches[1];
+            $presion_diastolica = (int)$matches[2];
+        }
+    }
 
     //Recibir los arreglos de los 4 recambios 
     $concentraciones = $_POST['concentracion']; 
@@ -60,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['btn_guardar_dialisis']
         }
         $total_balance_final = $total_infusion - $total_drenaje;
 
-        
+        //trasnsaccion para guardar, todo de guarda o nada
         $conn->begin_transaction();
 
         
@@ -133,6 +142,9 @@ $dbObj->cerrar();
         <a href="dashboard.php" class="btn-volver">← Volver al Dashboard</a>
         <h2>Módulo de Diálisis Peritoneal</h2>
         <p>Complete su balance hídrico diario ingresando los 4 recambios obligatorios.</p>
+        <div style="text-align: right; margin-bottom: 20px;">
+            <a href="grafico_dialisis.php" style="display:inline-block; padding:10px 15px; background:#ffc107; color:black; font-weight:bold; text-decoration:none; border-radius:4px;">📊 Ver Gráfico de Balances</a>
+        </div>
 
         <?php if (!empty($mensaje)): ?>
             <div class="alerta <?php echo $clase_alerta; ?>">
@@ -156,12 +168,8 @@ $dbObj->cerrar();
                     </select>
                 </div>
                 <div>
-                    <label>Presión Arterial Sistólica (Opcional):</label>
-                    <input type="number" name="presion_arterial_sistolica" class="input-tabla" placeholder="Ej: 120">
-                </div>
-                <div>
-                    <label>Presión Arterial Diastólica (Opcional):</label>
-                    <input type="number" name="presion_arterial_diastolica" class="input-tabla" placeholder="Ej: 80">
+                    <label>Presión Arterial (Opcional):</label>
+                    <input type="text" name="presion_arterial" class="input-tabla" placeholder="Ej: 120/80">
                 </div>
                 <div>
                     <label>Pulso (Opcional):</label>
@@ -188,7 +196,7 @@ $dbObj->cerrar();
                             <select name="concentracion[]" class="input-tabla" required>
                                 <option value="1.5%">Amarillo (1.5%)</option>
                                 <option value="2.5%">Verde (2.5%)</option>
-                                <option value="2.5%">Rojo (2.5%)</option>
+                                <option value="4.25%">Rojo (4.25%)</option>
                                 <option value="7.5%">Extraneal (7.5%)</option>
                             </select>
                         </td>
