@@ -1,4 +1,5 @@
 <?php
+//manejo de sesiones y contro de acceso
 session_start();
 
 
@@ -59,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['btn_guardar_dialisis']
         }
         $total_balance_final = $total_infusion - $total_drenaje;
 
-        
+        //trasnsaccion para guardar, todo de guarda o nada
         $conn->begin_transaction();
 
         
@@ -132,6 +133,9 @@ $dbObj->cerrar();
         <a href="dashboard.php" class="btn-volver">← Volver al Dashboard</a>
         <h2>Módulo de Diálisis Peritoneal</h2>
         <p>Complete su balance hídrico diario ingresando los 4 recambios obligatorios.</p>
+        <div style="text-align: right; margin-bottom: 20px;">
+            <a href="grafico_dialisis.php" style="display:inline-block; padding:10px 15px; background:#ffc107; color:black; font-weight:bold; text-decoration:none; border-radius:4px;">📊 Ver Gráfico de Balances</a>
+        </div>
 
         <?php if (!empty($mensaje)): ?>
             <div class="alerta <?php echo $clase_alerta; ?>">
